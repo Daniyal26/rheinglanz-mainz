@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { site, type Lang } from '../../config';
+import { site, hasEmail, type Lang } from '../../config';
 import { t, langPaths } from '../../i18n';
 
 export function getStaticPaths() {
@@ -28,8 +28,8 @@ const de = lang === 'de';
 
       <h2>{de ? 'Kontakt' : 'Contact'}</h2>
       <p>
-        {de ? 'Telefon' : 'Phone'}: <a href={`tel:${site.phoneRaw}`}>{site.phone}</a><br />
-        {de ? 'E-Mail' : 'Email'}: <a href={`mailto:${site.email}`}>{site.email}</a>
+        {de ? 'Telefon' : 'Phone'}: <a href={`tel:${site.phoneRaw}`}>{site.phone}</a>
+        {hasEmail && <><br />{de ? 'E-Mail' : 'Email'}: <a href={`mailto:${site.email}`}>{site.email}</a></>}
       </p>
 
       {site.vatId && (

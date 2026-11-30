@@ -1,112 +1,139 @@
 ---
+import Icon from './Icon.astro';
 import { site, type Lang } from '../config';
 import { t } from '../i18n';
+import { services, frequencies, OTHER } from '../data/services';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const f = t(lang).contact.form;
-const services = t(lang).services.items.map((s) => s.title);
+const tr = t(lang);
+const f = tr.contact.form;
+
 const input =
-  'w-full rounded-xl border border-line bg-mist px-4 py-3.5 text-ink outline-none transition placeholder:text-slate-400 focus:border-river focus:bg-white focus:ring-4 focus:ring-river/15';
+  'w-full rounded-xl border border-line bg-mist px-4 py-3.5 text-base text-ink outline-none transition placeholder:text-slate-400 focus:border-river focus:bg-white focus:ring-4 focus:ring-river/15 aria-invalid:border-red-500 aria-invalid:bg-red-50/50 aria-invalid:focus:ring-red-500/15';
+const label = 'mb-1.5 block text-sm font-semibold';
+const error = 'mt-1.5 hidden text-sm font-medium text-red-600';
+const [privacyBefore, privacyAfter] = f.privacy.split('{link}');
+const strip = (s: string) => s.replace(/\s*\(optional\)/i, '');
+
+// Everything the client script needs, in the page language.
+const data = {
+  key: site.web3formsKey,
+  endpoint: site.formEndpoint,
+  whatsapp: site.whatsapp,
+  defaultHint: f.hint,
+  services: Object.fromEntries([
+    ...services.map((s) => [s.id, { title: tr.services.items[s.id].title, hint: tr.services.items[s.id].hint, recurring: s.recurring }]),
+    [OTHER, { title: f.other, hint: f.hint, recurring: true }],
+  ]),
+  frequencies: f.frequencies,
+  errors: f.errors,
+  msg: {
+    sending: f.sending,
+    success: f.success,
+    error: f.error,
+    whatsappOpened: f.whatsappOpened,
+    whatsappBlocked: f.whatsappBlocked,
+    intro: f.whatsappIntro,
+  },
+  labels: {
+    name: f.name,
+    email: f.email,
+    phone: strip(f.phone),
+    zip: strip(f.zip),
+    service: f.service,
+    frequency: strip(f.frequency),
+  },
+};
 ---
 
 <form
-  id="contact-form"
+  id="quote-form"
   data-reveal
-  class="rounded-[2rem] border border-line bg-white p-6 shadow-2xl shadow-ink/5 sm:p-10"
-  data-key={site.web3formsKey}
-  data-whatsapp={site.whatsapp}
-  data-intro={f.whatsappIntro}
-  data-sending={f.sending}
-  data-success={f.success}
-  data-error={f.error}
+  class="scroll-mt-28 rounded-[2rem] border border-line bg-white p-6 shadow-2xl shadow-ink/5 sm:p-10"
+  aria-labelledby="quote-heading"
   novalidate
 >
-  <input type="hidden" name="subject" value={`Neue Anfrage über die Website – ${site.name}`} />
-  <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+  <h3 id="quote-heading" tabindex="-1" class="rounded-lg font-display text-2xl font-extrabold tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-river/30 sm:text-3xl">
+    {f.heading}
+  </h3>
+  <p class="mt-2 text-sm text-slate-500">{f.intro}</p>
 
-  <div class="grid gap-5 sm:grid-cols-2">
-    <label class="block">
-      <span class="mb-1.5 block text-sm font-semibold">{f.name} *</span>
-      <input class={input} name="name" required autocomplete="name" />
-    </label>
-    <label class="block">
-      <span class="mb-1.5 block text-sm font-semibold">{f.email} *</span>
-      <input class={input} type="email" name="email" required autocomplete="email" />
-    </label>
-    <label class="block">
-      <span class="mb-1.5 block text-sm font-semibold">{f.phone}</span>
-      <input class={input} type="tel" name="phone" autocomplete="tel" />
-    </label>
-    <label class="block">
-      <span class="mb-1.5 block text-sm font-semibold">{f.service}</span>
-      <select class={input} name="service">
+  <input type="hidden" name="subject" value={`Neue Anfrage über die Website – ${site.name}`} />
+  <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  <div class="mt-8 grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="q-name" class={label}>{f.name} <span aria-hidden="true">*</span></label>
+      <input id="q-name" class={input} name="name" required autocomplete="name" aria-describedby="q-name-err" />
+      <p id="q-name-err" class={error}></p>
+    </div>
+    <div>
+      <label for="q-email" class={label}>{f.email} <span aria-hidden="true">*</span></label>
+      <input id="q-email" class={input} type="email" name="email" required autocomplete="email" inputmode="email" aria-describedby="q-email-err" />
+      <p id="q-email-err" class={error}></p>
+    </div>
+    <div>
+      <label for="q-phone" class={label}>{f.phone}</label>
+      <input id="q-phone" class={input} type="tel" name="phone" autocomplete="tel" inputmode="tel" aria-describedby="q-phone-err" />
+      <p id="q-phone-err" class={error}></p>
+    </div>
+    <div>
+      <label for="q-zip" class={label}>{f.zip}</label>
+      <input id="q-zip" class={input} name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="5" aria-describedby="q-zip-err" />
+      <p id="q-zip-err" class={error}></p>
+    </div>
+    <div id="q-service-wrap" class="sm:col-span-2">
+      <label for="q-service" class={label}>{f.service}</label>
+      <select id="q-service" class={input} name="service">
         <option value="">{f.servicePlaceholder}</option>
-        {services.map((s) => <option>{s}</option>)}
-        <option>{f.other}</option>
+        {services.map((s) => <option value={s.id}>{tr.services.items[s.id].title}</option>)}
+        <option value={OTHER}>{f.other}</option>
       </select>
-    </label>
-    <label class="block sm:col-span-2">
-      <span class="mb-1.5 block text-sm font-semibold">{f.message} *</span>
-      <textarea class={input} name="message" rows="5" required></textarea>
-    </label>
-    <label class="flex items-start gap-3 text-sm text-slate-600 sm:col-span-2">
-      <input type="checkbox" name="privacy" required class="mt-0.5 h-5 w-5 shrink-0 accent-sky-500" />
-      <span><a href={`/${lang}/datenschutz/`} class="underline hover:text-river">{f.privacy}</a> *</span>
-    </label>
+    </div>
+    <div id="q-frequency-wrap" hidden>
+      <label for="q-frequency" class={label}>{f.frequency}</label>
+      <select id="q-frequency" class={input} name="frequency" disabled>
+        <option value="">{f.frequencyPlaceholder}</option>
+        {frequencies.map((v) => <option value={v}>{f.frequencies[v]}</option>)}
+      </select>
+    </div>
+    <div class="sm:col-span-2">
+      <label for="q-message" class={label}>{f.message} <span aria-hidden="true">*</span></label>
+      <p id="q-message-hint" class="mb-2 flex gap-2 rounded-lg bg-river/5 px-3 py-2 text-sm text-slate-600 transition-colors">
+        <Icon name="sparkle" class="mt-0.5 h-4 w-4 shrink-0 text-river" />
+        <span data-hint-text>{f.hint}</span>
+      </p>
+      <textarea id="q-message" class={input} name="message" rows="5" required aria-describedby="q-message-hint q-message-err"></textarea>
+      <p id="q-message-err" class={error}></p>
+    </div>
+    <div class="sm:col-span-2">
+      <label class="flex cursor-pointer items-start gap-3 text-sm text-slate-600">
+        <input id="q-privacy" type="checkbox" name="privacy" required class="mt-0.5 h-5 w-5 shrink-0 accent-sky-500" aria-describedby="q-privacy-err" />
+        <span>{privacyBefore}<a href={`/${lang}/datenschutz/`} class="underline hover:text-river">{f.privacyLink}</a>{privacyAfter} <span aria-hidden="true">*</span></span>
+      </label>
+      <p id="q-privacy-err" class={error}></p>
+    </div>
   </div>
 
-  <button type="submit" class="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-8 py-4 font-bold text-white transition hover:bg-ink-2 disabled:opacity-60 sm:w-auto">
-    {f.submit}
-  </button>
-  <p id="form-status" class="mt-4 text-sm font-medium" role="status" aria-live="polite"></p>
+  <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+    <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-8 py-4 font-bold text-white transition hover:bg-ink-2 active:scale-[0.98] disabled:cursor-wait disabled:opacity-70 sm:w-auto">
+      <svg data-spinner class="hidden h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity=".25" stroke-width="3" /><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg>
+      <span data-label>{f.submit}</span>
+    </button>
+  </div>
+
+  <div id="q-status" role="status" aria-live="polite" class="mt-5 hidden rounded-2xl px-4 py-3 text-sm font-medium">
+    <p data-status-text></p>
+    <a data-status-call href={`tel:${site.phoneRaw}`} class="mt-2 hidden items-center gap-2 font-bold underline">
+      <Icon name="phone" class="h-4 w-4" />{f.callUs}: {site.phone}
+    </a>
+  </div>
+
+  <script is:inline type="application/json" id="quote-data" set:html={JSON.stringify(data)} />
 </form>
 
 <script>
-  const form = document.getElementById('contact-form') as HTMLFormElement;
-  const status = document.getElementById('form-status')!;
-  const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
-  const d = form.dataset;
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!form.reportValidity()) return;
-    const data = new FormData(form);
-    if (data.get('botcheck')) return;
-
-    // No form service configured yet → send the enquiry through WhatsApp
-    if (!d.key) {
-      const text = [
-        d.intro,
-        '',
-        `Name: ${data.get('name')}`,
-        `E-Mail: ${data.get('email')}`,
-        data.get('phone') ? `Tel: ${data.get('phone')}` : '',
-        data.get('service') ? `Leistung: ${data.get('service')}` : '',
-        '',
-        String(data.get('message')),
-      ].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
-      window.open(`https://wa.me/${d.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-      return;
-    }
-
-    btn.disabled = true;
-    status.className = 'mt-4 text-sm font-medium text-slate-500';
-    status.textContent = d.sending!;
-    try {
-      data.append('access_key', d.key);
-      data.delete('privacy');
-      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
-      const json = await res.json();
-      if (!json.success) throw new Error(json.message);
-      form.reset();
-      status.className = 'mt-4 text-sm font-medium text-emerald-600';
-      status.textContent = d.success!;
-    } catch {
-      status.className = 'mt-4 text-sm font-medium text-red-600';
-      status.textContent = d.error!;
-    } finally {
-      btn.disabled = false;
-    }
-  });
+  import { initQuote } from '../scripts/quote';
+  initQuote();
 </script>

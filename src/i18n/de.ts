@@ -33,38 +33,40 @@ export default {
     eyebrow: 'Unsere Leistungen',
     title: 'Alles, was glänzen soll.',
     text: 'Von der regelmäßigen Unterhaltsreinigung bis zur einmaligen Grundreinigung – wir passen unseren Service an Ihre Räume und Ihren Zeitplan an.',
-    items: [
-      {
-        icon: 'office',
+    quote: 'Angebot anfragen',
+    selected: 'Ausgewählt',
+    items: {
+      office: {
         title: 'Büro- & Unterhaltsreinigung',
         text: 'Regelmäßige Reinigung Ihrer Geschäftsräume – täglich, wöchentlich oder nach Bedarf, auch außerhalb Ihrer Arbeitszeiten.',
+        hint: 'Tipp: Nennen Sie uns die ungefähre Fläche in m² und die Anzahl der Räume.',
       },
-      {
-        icon: 'window',
+      windows: {
         title: 'Glas- & Fensterreinigung',
         text: 'Streifenfreie Fenster, Glasflächen, Rahmen und Schaufenster für einen klaren Blick und einen starken ersten Eindruck.',
+        hint: 'Tipp: Wie viele Fenster sind es ungefähr – und sollen die Rahmen mitgereinigt werden?',
       },
-      {
-        icon: 'stairs',
+      stairwell: {
         title: 'Treppenhausreinigung',
         text: 'Gepflegte Eingänge, Treppen und Gemeinschaftsflächen für Hausverwaltungen und Eigentümergemeinschaften.',
+        hint: 'Tipp: Wie viele Etagen und Wohneinheiten hat das Haus?',
       },
-      {
-        icon: 'sparkle',
+      deep: {
         title: 'Grundreinigung',
         text: 'Intensive Tiefenreinigung bei Ein- und Auszug oder wenn es einfach wieder richtig sauber sein soll.',
+        hint: 'Tipp: Nennen Sie uns die ungefähre Fläche in m² und Ihren Wunschtermin, z. B. den Auszugstermin.',
       },
-      {
-        icon: 'build',
+      construction: {
         title: 'Bauendreinigung',
         text: 'Wir entfernen Staub, Farb- und Mörtelreste nach Bau- oder Renovierungsarbeiten – bezugsfertig übergeben.',
+        hint: 'Tipp: Wie groß ist die Fläche ungefähr und wann sind die Bauarbeiten abgeschlossen?',
       },
-      {
-        icon: 'medical',
+      medical: {
         title: 'Praxisreinigung',
         text: 'Hygienische Reinigung von Arztpraxen und Behandlungsräumen mit besonderem Augenmerk auf Sorgfalt.',
+        hint: 'Tipp: Nennen Sie uns die ungefähre Fläche, die Anzahl der Behandlungsräume und Ihre Sprechzeiten.',
       },
-    ],
+    },
   },
   showcase: {
     line1: 'Wir reinigen.',
@@ -112,20 +114,79 @@ export default {
     hours: 'Erreichbarkeit',
     hoursValue: 'Telefonisch 08:00 – 18:00 Uhr',
     form: {
+      heading: 'Ihr kostenloses Angebot',
+      intro: 'Felder mit * sind Pflichtfelder. Alles andere hilft uns, Ihr Angebot genauer zu machen.',
       name: 'Name',
       email: 'E-Mail',
       phone: 'Telefon (optional)',
       service: 'Leistung',
       servicePlaceholder: 'Bitte wählen',
       other: 'Sonstiges',
+      zip: 'PLZ (optional)',
+      frequency: 'Wie oft? (optional)',
+      frequencyPlaceholder: 'Bitte wählen',
+      frequencies: {
+        daily: 'Täglich',
+        'several-weekly': 'Mehrmals pro Woche',
+        weekly: 'Wöchentlich',
+        biweekly: 'Alle zwei Wochen',
+        monthly: 'Monatlich',
+        unsure: 'Noch unklar',
+      },
       message: 'Ihre Nachricht',
-      privacy: 'Ich habe die Datenschutzerklärung gelesen und stimme der Verarbeitung meiner Daten zu.',
+      hint: 'Beschreiben Sie kurz, was gereinigt werden soll – z. B. Art der Räume und ungefähre Größe.',
+      privacy: 'Ich habe die {link} gelesen und stimme der Verarbeitung meiner Daten zu.',
+      privacyLink: 'Datenschutzerklärung',
+      required: 'Pflichtfeld',
+      errors: {
+        name: 'Bitte geben Sie Ihren Namen an.',
+        emailRequired: 'Bitte geben Sie Ihre E-Mail-Adresse an.',
+        emailInvalid: 'Bitte prüfen Sie die E-Mail-Adresse, z. B. name@beispiel.de.',
+        phone: 'Bitte geben Sie eine gültige Telefonnummer an.',
+        zip: 'Bitte geben Sie eine fünfstellige Postleitzahl an.',
+        message: 'Bitte schreiben Sie uns kurz, worum es geht.',
+        privacy: 'Bitte stimmen Sie der Datenschutzerklärung zu.',
+        summary: 'Bitte prüfen Sie die markierten Felder.',
+      },
       submit: 'Anfrage senden',
       sending: 'Wird gesendet …',
-      success: 'Vielen Dank! Wir melden uns schnellstmöglich bei Ihnen.',
-      error: 'Leider ist ein Fehler aufgetreten. Bitte rufen Sie uns an.',
+      success: 'Vielen Dank! Ihre Anfrage ist bei uns angekommen. Wir melden uns schnellstmöglich bei Ihnen.',
+      error: 'Ihre Anfrage konnte leider nicht gesendet werden. Ihre Angaben sind noch da – bitte versuchen Sie es erneut oder rufen Sie uns an.',
+      whatsappOpened: 'WhatsApp wurde mit Ihrer Anfrage geöffnet. Bitte tippen Sie dort auf „Senden“, damit sie bei uns ankommt.',
+      whatsappBlocked: 'WhatsApp konnte nicht geöffnet werden. Ihre Angaben sind noch da – bitte rufen Sie uns an oder versuchen Sie es erneut.',
       whatsappIntro: 'Hallo Rheinglanz Mainz, ich interessiere mich für ein Angebot.',
+      callUs: 'Jetzt anrufen',
     },
+  },
+  faq: {
+    eyebrow: 'Häufige Fragen',
+    title: 'Kurz beantwortet.',
+    items: [
+      {
+        q: 'Ist das Angebot kostenlos?',
+        a: 'Ja. Ihr Angebot ist kostenlos und unverbindlich – Sie entscheiden danach in Ruhe.',
+      },
+      {
+        q: 'Bieten Sie auch regelmäßige Reinigung an?',
+        a: 'Ja. Wir reinigen täglich, wöchentlich oder nach Bedarf – gern auch außerhalb Ihrer Arbeitszeiten.',
+      },
+      {
+        q: 'Kann ich mich auf Englisch beraten lassen?',
+        a: 'Ja. Wir beraten Sie auf Deutsch und auf Englisch.',
+      },
+      {
+        q: 'Wann und wie erreiche ich Sie?',
+        a: 'Telefonisch von 8 bis 18 Uhr. Außerdem per WhatsApp oder über das Anfrageformular.',
+      },
+      {
+        q: 'In welchem Gebiet sind Sie tätig?',
+        a: 'In Mainz und Umgebung.',
+      },
+    ],
+  },
+  mobileBar: {
+    call: 'Anrufen',
+    quote: 'Angebot anfragen',
   },
   footer: {
     tagline: 'Professionelle Reinigung in Mainz und Umgebung.',

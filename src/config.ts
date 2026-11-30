@@ -14,7 +14,11 @@ export const site = {
   // Web3Forms access key (free at https://web3forms.com). While empty,
   // the contact form sends the enquiry via WhatsApp instead.
   web3formsKey: '',
+  formEndpoint: 'https://api.web3forms.com/submit',
 };
+
+/** True only when `email` looks like a real address. Until then, email links are hidden. */
+export const hasEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(site.email);
 
 export const languages = ['de', 'en'] as const;
 export type Lang = (typeof languages)[number];

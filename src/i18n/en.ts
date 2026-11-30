@@ -35,38 +35,40 @@ const en: typeof de = {
     eyebrow: 'Our services',
     title: 'Everything that should shine.',
     text: 'From regular maintenance cleaning to a one-off deep clean – we tailor our service to your space and your schedule.',
-    items: [
-      {
-        icon: 'office',
+    quote: 'Get a quote',
+    selected: 'Selected',
+    items: {
+      office: {
         title: 'Office & maintenance cleaning',
         text: 'Regular cleaning of your business premises – daily, weekly or on demand, even outside your working hours.',
+        hint: 'Tip: let us know the approximate floor area in m² and the number of rooms.',
       },
-      {
-        icon: 'window',
+      windows: {
         title: 'Glass & window cleaning',
         text: 'Streak-free windows, glass surfaces, frames and shop fronts for a clear view and a strong first impression.',
+        hint: 'Tip: roughly how many windows are there – and should the frames be cleaned too?',
       },
-      {
-        icon: 'stairs',
+      stairwell: {
         title: 'Stairwell cleaning',
         text: 'Well-kept entrances, stairs and shared areas for property managers and owners’ associations.',
+        hint: 'Tip: how many floors and residential units does the building have?',
       },
-      {
-        icon: 'sparkle',
+      deep: {
         title: 'Deep cleaning',
         text: 'Intensive deep cleaning when moving in or out – or whenever it simply needs to be properly clean again.',
+        hint: 'Tip: let us know the approximate floor area in m² and your preferred date, e.g. your move-out date.',
       },
-      {
-        icon: 'build',
+      construction: {
         title: 'Post-construction cleaning',
         text: 'We remove dust, paint and mortar residue after building or renovation work – handed over ready to move in.',
+        hint: 'Tip: roughly how large is the area, and when will the building work be finished?',
       },
-      {
-        icon: 'medical',
+      medical: {
         title: 'Medical practice cleaning',
         text: 'Hygienic cleaning of medical practices and treatment rooms with special attention to detail.',
+        hint: 'Tip: let us know the approximate floor area, the number of treatment rooms and your opening hours.',
       },
-    ],
+    },
   },
   showcase: {
     line1: 'We clean.',
@@ -114,20 +116,79 @@ const en: typeof de = {
     hours: 'Availability',
     hoursValue: 'By phone 8:00 am – 6:00 pm',
     form: {
+      heading: 'Your free quote',
+      intro: 'Fields marked * are required. Everything else helps us make your quote more accurate.',
       name: 'Name',
       email: 'Email',
       phone: 'Phone (optional)',
       service: 'Service',
       servicePlaceholder: 'Please select',
       other: 'Other',
+      zip: 'Postcode (optional)',
+      frequency: 'How often? (optional)',
+      frequencyPlaceholder: 'Please select',
+      frequencies: {
+        daily: 'Daily',
+        'several-weekly': 'Several times a week',
+        weekly: 'Weekly',
+        biweekly: 'Every two weeks',
+        monthly: 'Monthly',
+        unsure: 'Not sure yet',
+      },
       message: 'Your message',
-      privacy: 'I have read the privacy policy and agree to my data being processed.',
+      hint: 'Briefly describe what needs cleaning – e.g. the type of rooms and their approximate size.',
+      privacy: 'I have read the {link} and agree to my data being processed.',
+      privacyLink: 'privacy policy',
+      required: 'required',
+      errors: {
+        name: 'Please enter your name.',
+        emailRequired: 'Please enter your email address.',
+        emailInvalid: 'Please check the email address, e.g. name@example.com.',
+        phone: 'Please enter a valid phone number.',
+        zip: 'Please enter a five-digit postcode.',
+        message: 'Please tell us briefly what you need.',
+        privacy: 'Please agree to the privacy policy.',
+        summary: 'Please check the highlighted fields.',
+      },
       submit: 'Send enquiry',
       sending: 'Sending …',
-      success: 'Thank you! We will get back to you as soon as possible.',
-      error: 'Something went wrong. Please give us a call.',
+      success: 'Thank you! Your enquiry has reached us. We will get back to you as soon as possible.',
+      error: 'Your enquiry could not be sent. Your details are still here – please try again or give us a call.',
+      whatsappOpened: 'WhatsApp has opened with your enquiry. Please tap “Send” there so it reaches us.',
+      whatsappBlocked: 'WhatsApp could not be opened. Your details are still here – please call us or try again.',
       whatsappIntro: 'Hello Rheinglanz Mainz, I am interested in a quote.',
+      callUs: 'Call now',
     },
+  },
+  faq: {
+    eyebrow: 'FAQ',
+    title: 'Quick answers.',
+    items: [
+      {
+        q: 'Is the quote free?',
+        a: 'Yes. Your quote is free and without obligation – take your time to decide.',
+      },
+      {
+        q: 'Do you offer regular cleaning?',
+        a: 'Yes. We clean daily, weekly or on demand – even outside your working hours.',
+      },
+      {
+        q: 'Can I get advice in English?',
+        a: 'Yes. We advise you in German and in English.',
+      },
+      {
+        q: 'When and how can I reach you?',
+        a: 'By phone from 8 am to 6 pm. You can also reach us via WhatsApp or the enquiry form.',
+      },
+      {
+        q: 'Which area do you cover?',
+        a: 'Mainz and the surrounding area.',
+      },
+    ],
+  },
+  mobileBar: {
+    call: 'Call',
+    quote: 'Get a quote',
   },
   footer: {
     tagline: 'Professional cleaning in Mainz and the surrounding area.',

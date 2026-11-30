@@ -1,5 +1,5 @@
 ---
-import { site, type Lang } from '../config';
+import { site, hasEmail, type Lang } from '../config';
 import { t } from '../i18n';
 
 interface Props { lang: Lang }
@@ -18,7 +18,7 @@ const year = new Date().getFullYear();
       <p class="mb-2 font-semibold text-white">{tr.nav.contact}</p>
       <p>{site.street}<br />{site.zip} {site.city}</p>
       <p class="mt-2"><a class="hover:text-river-soft" href={`tel:${site.phoneRaw}`}>{site.phone}</a></p>
-      <p><a class="hover:text-river-soft" href={`mailto:${site.email}`}>{site.email}</a></p>
+      {hasEmail && <p><a class="hover:text-river-soft" href={`mailto:${site.email}`}>{site.email}</a></p>}
     </div>
     <div class="text-sm leading-7">
       <p class="mb-2 font-semibold text-white">{tr.footer.legal}</p>

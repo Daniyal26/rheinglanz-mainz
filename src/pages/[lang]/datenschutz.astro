@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { site, type Lang } from '../../config';
+import { site, hasEmail, type Lang } from '../../config';
 import { t, langPaths } from '../../i18n';
 
 export function getStaticPaths() {
@@ -20,7 +20,7 @@ const de = lang === 'de';
       {de ? (
         <>
           <h2>1. Verantwortlicher</h2>
-          <p>{site.name}, {site.owner}, {site.street}, {site.zip} {site.city}<br />Telefon: {site.phone} · E-Mail: {site.email}</p>
+          <p>{site.name}, {site.owner}, {site.street}, {site.zip} {site.city}<br />Telefon: {site.phone}{hasEmail && ` · E-Mail: ${site.email}`}</p>
 
           <h2>2. Allgemeines</h2>
           <p>Wir nehmen den Schutz Ihrer persönlichen Daten sehr ernst. Wir verarbeiten personenbezogene Daten ausschließlich im Rahmen der gesetzlichen Bestimmungen, insbesondere der Datenschutz-Grundverordnung (DSGVO).</p>
@@ -44,7 +44,7 @@ const de = lang === 'de';
       ) : (
         <>
           <h2>1. Controller</h2>
-          <p>{site.name}, {site.owner}, {site.street}, {site.zip} {site.city}, Germany<br />Phone: {site.phone} · Email: {site.email}</p>
+          <p>{site.name}, {site.owner}, {site.street}, {site.zip} {site.city}, Germany<br />Phone: {site.phone}{hasEmail && ` · Email: ${site.email}`}</p>
 
           <h2>2. General</h2>
           <p>We take the protection of your personal data very seriously. We process personal data exclusively in accordance with the statutory provisions, in particular the General Data Protection Regulation (GDPR).</p>

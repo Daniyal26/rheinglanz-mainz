@@ -16,6 +16,10 @@ npm run preview   # preview the production build
 | What | File |
 |---|---|
 | Phone, email, address, owner name, VAT ID, form key | `src/config.ts` |
+| Service list (ids, icon, recurring yes/no → shows "Wie oft?" field) | `src/data/services.ts` |
+| Service texts + per-service form hints, FAQ, form errors | `src/i18n/de.ts`, `src/i18n/en.ts` |
+| Quote form behaviour (preselect, validation, sending) | `src/scripts/quote.ts` |
+| Mobile contact bar | `src/components/MobileBar.astro` |
 | German texts | `src/i18n/de.ts` |
 | English texts | `src/i18n/en.ts` |
 | Homepage layout & sections | `src/pages/[lang]/index.astro` |
@@ -46,6 +50,10 @@ ffmpeg -i public/videos/hero.mp4 -vframes 1 -q:v 3 public/videos/hero-poster.jpg
 
 While `web3formsKey` in `src/config.ts` is empty, the form opens **WhatsApp** with the enquiry pre-filled.
 To receive enquiries by email instead: create a free key at https://web3forms.com with the company email and paste it into `web3formsKey`.
+
+Deep link to a preselected service: `/de/?leistung=windows#kontakt` (ids: office, windows, stairwell, deep, construction, medical).
+
+The email address is hidden everywhere (contact list, footer, Impressum, Datenschutz) until `email` in `src/config.ts` is a real address.
 
 ## Still TODO before going live
 

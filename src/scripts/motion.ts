@@ -1,21 +1,25 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { registerLenis, prefersReducedMotion } from './scroll';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Content is visible by default in the HTML/CSS. Every "hidden" start state
+// below is set from JS right before it animates, so if this script fails to
+// load, nothing stays invisible.
 export function initMotion() {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) return;
+  if (prefersReducedMotion()) return;
 
   // ── Smooth scrolling ──
   const lenis = new Lenis({ lerp: 0.1 });
+  registerLenis(lenis);
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
 
-  // Smooth-scroll for in-page anchor links
-  document.querySelectorAll<HTMLAnchorElement>('a[href*="#"]').forEach((a) => {
+  // Smooth-scroll for in-page anchor links (quote links are handled by the quote flow)
+  document.querySelectorAll<HTMLAnchorElement>('a[href*="#"]:not([data-quote])').forEach((a) => {
     a.addEventListener('click', (e) => {
       const url = new URL(a.href);
       if (url.pathname !== location.pathname || !url.hash) return;

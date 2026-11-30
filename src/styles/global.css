@@ -66,3 +66,35 @@ html.lenis, html.lenis body { height: auto; }
 .legal p, .legal li { line-height: 1.75; color: #334155; margin-bottom: .75rem; }
 .legal ul { list-style: disc; padding-left: 1.25rem; }
 .legal a { color: var(--color-river); text-decoration: underline; }
+
+/* Subtle confirmation when a service is (pre)selected */
+@keyframes quote-flash {
+  0% { box-shadow: 0 0 0 0 rgb(14 165 233 / 0.45); }
+  100% { box-shadow: 0 0 0 10px rgb(14 165 233 / 0); }
+}
+.quote-flash { animation: quote-flash 0.9s ease-out; }
+
+/* FAQ disclosure */
+.faq-item summary { list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item[open] .faq-icon { transform: rotate(45deg); }
+@keyframes faq-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+.faq-item[open] .faq-answer { animation: faq-in 0.25s ease-out; }
+
+/* Room for the mobile contact bar so it never covers the footer */
+@media (max-width: 767px) {
+  body > footer { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+}
+
+/* Respect reduced motion everywhere (new and existing CSS motion) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
