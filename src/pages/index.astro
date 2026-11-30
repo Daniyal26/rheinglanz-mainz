@@ -1,0 +1,17 @@
+---
+// Root "/" sends visitors to the German site (or English if their browser prefers it).
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>Rheinglanz Mainz</title>
+    <meta http-equiv="refresh" content="0; url=/de/" />
+    <link rel="canonical" href="https://rheinglanz-mainz.de/de/" />
+    <script is:inline>
+      var l = (navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en';
+      location.replace('/' + l + '/');
+    </script>
+  </head>
+  <body><a href="/de/">Rheinglanz Mainz</a></body>
+</html>

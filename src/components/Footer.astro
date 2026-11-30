@@ -1,0 +1,32 @@
+---
+import { site, type Lang } from '../config';
+import { t } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = t(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="relative z-10 bg-ink text-white/70">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3 lg:px-8">
+    <div>
+      <p class="font-display text-xl font-extrabold text-white">Rheinglanz<span class="text-river-soft"> Mainz</span></p>
+      <p class="mt-3 max-w-xs text-sm leading-relaxed">{tr.footer.tagline}</p>
+    </div>
+    <div class="text-sm leading-7">
+      <p class="mb-2 font-semibold text-white">{tr.nav.contact}</p>
+      <p>{site.street}<br />{site.zip} {site.city}</p>
+      <p class="mt-2"><a class="hover:text-river-soft" href={`tel:${site.phoneRaw}`}>{site.phone}</a></p>
+      <p><a class="hover:text-river-soft" href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+    <div class="text-sm leading-7">
+      <p class="mb-2 font-semibold text-white">{tr.footer.legal}</p>
+      <p><a class="hover:text-river-soft" href={`/${lang}/impressum/`}>{tr.footer.imprint}</a></p>
+      <p><a class="hover:text-river-soft" href={`/${lang}/datenschutz/`}>{tr.footer.privacy}</a></p>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <p class="mx-auto max-w-7xl px-4 py-6 text-xs sm:px-6 lg:px-8">© {year} {site.name}. {tr.footer.rights}</p>
+  </div>
+</footer>

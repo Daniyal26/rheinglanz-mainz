@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site, type Lang } from '../../config';
+import { t, langPaths } from '../../i18n';
+
+export function getStaticPaths() {
+  return langPaths();
+}
+const lang = Astro.params.lang as Lang;
+const tr = t(lang);
+const de = lang === 'de';
+---
+
+<Base lang={lang} title={`${tr.footer.imprint} – ${site.name}`} solidHeader>
+  <main class="relative z-10 bg-white pb-24 pt-36">
+    <article class="legal mx-auto max-w-3xl px-4 sm:px-6">
+      <a href={`/${lang}/`} class="text-sm font-semibold text-river">← {tr.backHome}</a>
+      <h1 class="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{de ? 'Impressum' : 'Legal notice (Impressum)'}</h1>
+
+      <h2>{de ? 'Angaben gemäß § 5 DDG' : 'Information pursuant to § 5 DDG (German Digital Services Act)'}</h2>
+      <p>
+        {site.name}<br />
+        {site.owner}<br />
+        {site.street}<br />
+        {site.zip} {site.city}<br />
+        {de ? 'Deutschland' : 'Germany'}
+      </p>
+
+      <h2>{de ? 'Kontakt' : 'Contact'}</h2>
+      <p>
+        {de ? 'Telefon' : 'Phone'}: <a href={`tel:${site.phoneRaw}`}>{site.phone}</a><br />
+        {de ? 'E-Mail' : 'Email'}: <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+
+      {site.vatId && (
+        <>
+          <h2>{de ? 'Umsatzsteuer-ID' : 'VAT ID'}</h2>
+          <p>{de ? 'Umsatzsteuer-Identifikationsnummer gemäß § 27 a UStG' : 'VAT identification number pursuant to § 27 a UStG'}: {site.vatId}</p>
+        </>
+      )}
+
+      <h2>{de ? 'Verantwortlich für den Inhalt' : 'Responsible for content'}</h2>
+      <p>{site.owner}, {site.street}, {site.zip} {site.city}</p>
+
+      <h2>{de ? 'Verbraucherstreitbeilegung' : 'Consumer dispute resolution'}</h2>
+      <p>
+        {de
+          ? 'Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.'
+          : 'We are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board.'}
+      </p>
+
+      <h2>{de ? 'Haftung für Inhalte' : 'Liability for content'}</h2>
+      <p>
+        {de
+          ? 'Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich.'
+          : 'The content of our pages has been created with the utmost care. However, we cannot guarantee that the content is accurate, complete or up to date. As a service provider, we are responsible for our own content on these pages in accordance with general law.'}
+      </p>
+
+      <h2>{de ? 'Haftung für Links' : 'Liability for links'}</h2>
+      <p>
+        {de
+          ? 'Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich.'
+          : 'Our website contains links to external third-party websites over whose content we have no control. The respective provider or operator of the linked pages is always responsible for their content.'}
+      </p>
+    </article>
+  </main>
+</Base>

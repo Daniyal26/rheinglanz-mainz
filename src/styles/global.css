@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/manrope';
+
+@theme {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Manrope Variable', 'Inter Variable', system-ui, sans-serif;
+
+  --color-ink: #0b2239;       /* deep Rhine navy */
+  --color-ink-2: #12304d;
+  --color-river: #0ea5e9;     /* water blue */
+  --color-river-soft: #7dd3fc;
+  --color-glint: #fbbf24;     /* the "Glanz" sparkle */
+  --color-mist: #f3f7fb;
+  --color-line: #dbe5ef;
+}
+
+html {
+  scroll-behavior: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--color-mist);
+  color: var(--color-ink);
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+
+.text-gradient {
+  background: linear-gradient(100deg, #fff 0%, var(--color-river-soft) 45%, var(--color-glint) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  background: rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgb(255 255 255 / 0.16);
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 40s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+/* Animated fallback shown behind the video (and if the video is missing) */
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(4%, -6%) scale(1.15); }
+}
+.blob { animation: drift 14s ease-in-out infinite; }
+
+.legal h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; margin: 2.25rem 0 .75rem; }
+.legal h3 { font-weight: 600; margin: 1.5rem 0 .5rem; }
+.legal p, .legal li { line-height: 1.75; color: #334155; margin-bottom: .75rem; }
+.legal ul { list-style: disc; padding-left: 1.25rem; }
+.legal a { color: var(--color-river); text-decoration: underline; }

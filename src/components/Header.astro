@@ -1,0 +1,98 @@
+---
+import { site, type Lang } from '../config';
+import { t, switchLangPath } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = t(lang);
+const home = `/${lang}/`;
+const links = [
+  { href: `${home}#leistungen`, label: tr.nav.services },
+  { href: `${home}#ueber-uns`, label: tr.nav.about },
+  { href: `${home}#ablauf`, label: tr.nav.process },
+  { href: `${home}#kontakt`, label: tr.nav.contact },
+];
+const path = Astro.url.pathname;
+---
+
+<header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-all duration-500" data-solid="false">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+    <a href={home} class="group flex items-center gap-2.5" aria-label={site.name}>
+      <svg class="h-9 w-9 shrink-0" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="rgba(255,255,255,0.1)" />
+        <path d="M14 40c6-6 12-6 18 0s12 6 18 0" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" />
+        <path d="M40 12l2.5 6.5L49 21l-6.5 2.5L40 30l-2.5-6.5L31 21l6.5-2.5z" fill="#fbbf24" />
+      </svg>
+      <span class="header-text font-display text-lg font-extrabold tracking-tight text-white">
+        Rheinglanz<span class="font-semibold text-river-soft"> Mainz</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-8 lg:flex" aria-label="Main">
+      {links.map((l) => (
+        <a href={l.href} class="header-text text-sm font-medium text-white/85 transition hover:text-river">{l.label}</a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <div class="header-pill flex rounded-full border border-white/25 p-0.5 text-xs font-semibold" role="group" aria-label={tr.langSwitch}>
+        {(['de', 'en'] as const).map((l) => (
+          <a
+            href={switchLangPath(path, l)}
+            hreflang={l}
+            aria-current={l === lang ? 'true' : undefined}
+            class:list={[
+              'rounded-full px-3 py-1.5 uppercase transition',
+              l === lang ? 'bg-river text-white' : 'header-text text-white/80 hover:text-river',
+            ]}
+          >{l}</a>
+        ))}
+      </div>
+      <a href={`${home}#kontakt`} class="hidden rounded-full bg-glint px-5 py-2.5 text-sm font-bold text-ink shadow-lg shadow-glint/20 transition hover:-translate-y-0.5 hover:bg-amber-300 sm:inline-block">
+        {tr.nav.cta}
+      </a>
+      <button id="menu-btn" class="header-text rounded-full p-2 text-white lg:hidden" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-white/10 bg-ink/95 backdrop-blur-xl lg:hidden">
+    <nav class="flex flex-col gap-1 px-4 py-4" aria-label="Mobile">
+      {links.map((l) => (
+        <a href={l.href} class="rounded-xl px-3 py-3 text-base font-medium text-white hover:bg-white/10">{l.label}</a>
+      ))}
+      <a href={`${home}#kontakt`} class="mt-2 rounded-full bg-glint px-5 py-3 text-center font-bold text-ink">{tr.nav.cta}</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  #site-header[data-solid='true'] {
+    background: rgb(255 255 255 / 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 rgb(11 34 57 / 0.08), 0 10px 30px -15px rgb(11 34 57 / 0.25);
+  }
+  #site-header[data-solid='true'] .header-text { color: var(--color-ink); }
+  #site-header[data-solid='true'] .header-pill { border-color: var(--color-line); }
+  #site-header[data-solid='true'] rect { fill: var(--color-ink); }
+</style>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  const forceSolid = document.body.dataset.solidHeader === 'true';
+  const update = () => {
+    header.dataset.solid = String(forceSolid || window.scrollY > 40);
+  };
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+
+  const btn = document.getElementById('menu-btn')!;
+  const menu = document.getElementById('mobile-menu')!;
+  btn.addEventListener('click', () => {
+    const open = menu.classList.toggle('hidden') === false;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => menu.classList.add('hidden')));
+</script>

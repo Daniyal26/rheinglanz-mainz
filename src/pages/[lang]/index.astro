@@ -1,0 +1,232 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { site, type Lang } from '../../config';
+import { t, langPaths } from '../../i18n';
+
+export function getStaticPaths() {
+  return langPaths();
+}
+const lang = Astro.params.lang as Lang;
+const tr = t(lang);
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.street}, ${site.zip} ${site.city}`)}`;
+---
+
+<Base lang={lang}>
+  <!-- ═══ Fixed background video (visible through the hero & showcase) ═══ -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-ink" aria-hidden="true">
+    <div data-bg-video class="absolute inset-0 origin-center">
+      <!-- animated fallback (shows while the video loads or if it is missing) -->
+      <div class="blob absolute -left-1/4 -top-1/4 h-[70vmax] w-[70vmax] rounded-full bg-river/40 blur-3xl"></div>
+      <div class="blob absolute -bottom-1/3 -right-1/4 h-[60vmax] w-[60vmax] rounded-full bg-sky-300/25 blur-3xl [animation-delay:-7s]"></div>
+      <video
+        class="absolute inset-0 h-full w-full object-cover"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+      >
+        <source src="/videos/hero.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div data-bg-shade class="absolute inset-0 bg-ink opacity-45"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-ink/60 via-transparent to-ink/70"></div>
+  </div>
+
+  <main class="relative z-10">
+    <!-- ═══ HERO ═══ -->
+    <section data-hero class="relative flex min-h-[100svh] items-center">
+      <div data-hero-content class="mx-auto w-full max-w-7xl px-4 pb-24 pt-32 sm:px-6 lg:px-8">
+        <p data-hero-fade class="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium text-white/90">
+          <span class="h-2 w-2 animate-pulse rounded-full bg-glint"></span>
+          {tr.hero.eyebrow}
+        </p>
+        <h1 class="mt-6 font-display text-[clamp(3rem,10vw,8.5rem)] font-extrabold leading-[0.95] tracking-tight text-white">
+          <span class="block overflow-hidden pb-[0.18em] -mb-[0.1em]"><span data-hero-line class="block">{tr.hero.title1}</span></span>
+          <span class="block overflow-hidden pb-[0.18em] -mb-[0.1em]"><span data-hero-line class="text-gradient block">{tr.hero.title2}</span></span>
+        </h1>
+        <p data-hero-fade class="mt-6 max-w-xl text-lg leading-relaxed text-white/80 sm:text-xl">{tr.hero.text}</p>
+        <div data-hero-fade class="mt-10 flex flex-wrap gap-4">
+          <a href="#kontakt" class="group inline-flex items-center gap-2 rounded-full bg-glint px-7 py-4 font-bold text-ink shadow-xl shadow-glint/25 transition hover:-translate-y-0.5 hover:bg-amber-300">
+            {tr.hero.primary}
+            <Icon name="arrow" class="h-5 w-5 transition group-hover:translate-x-1" />
+          </a>
+          <a href={`tel:${site.phoneRaw}`} class="glass inline-flex items-center gap-2 rounded-full px-7 py-4 font-semibold text-white transition hover:bg-white/20">
+            <Icon name="phone" class="h-5 w-5" />
+            {site.phone}
+          </a>
+        </div>
+      </div>
+
+      <div class="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs uppercase tracking-[0.3em] text-white/60 sm:flex">
+        {tr.hero.scroll}
+        <span class="relative h-12 w-px overflow-hidden bg-white/20">
+          <span class="absolute inset-x-0 top-0 h-1/2 animate-[scrollhint_1.8s_ease-in-out_infinite] bg-white"></span>
+        </span>
+      </div>
+    </section>
+
+    <!-- ═══ MARQUEE ═══ -->
+    <div class="overflow-hidden border-y border-white/10 bg-ink py-5">
+      <div class="marquee-track flex w-max gap-10 whitespace-nowrap">
+        {[...tr.marquee, ...tr.marquee].map((item) => (
+          <span class="flex items-center gap-10 font-display text-2xl font-bold text-white/90 sm:text-3xl">
+            {item}
+            <span class="text-glint">✦</span>
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <!-- ═══ SERVICES ═══ -->
+    <section id="leistungen" class="bg-mist py-24 sm:py-32">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <p data-reveal class="text-sm font-bold uppercase tracking-[0.2em] text-river">{tr.services.eyebrow}</p>
+          <h2 data-reveal class="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{tr.services.title}</h2>
+          <p data-reveal class="mt-5 text-lg leading-relaxed text-slate-600">{tr.services.text}</p>
+        </div>
+        <div class="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {tr.services.items.map((s, i) => (
+            <article data-card class="group relative overflow-hidden rounded-3xl border border-line bg-white p-8 transition duration-500 hover:-translate-y-1.5 hover:border-transparent hover:shadow-2xl hover:shadow-ink/10">
+              <div class="absolute inset-0 -z-0 bg-gradient-to-br from-ink to-ink-2 opacity-0 transition duration-500 group-hover:opacity-100"></div>
+              <div class="relative">
+                <div class="flex items-center justify-between">
+                  <span class="grid h-14 w-14 place-items-center rounded-2xl bg-river/10 text-river transition duration-500 group-hover:bg-white/10 group-hover:text-glint">
+                    <Icon name={s.icon} />
+                  </span>
+                  <span class="font-display text-sm font-bold text-slate-300 transition group-hover:text-white/30">0{i + 1}</span>
+                </div>
+                <h3 class="mt-6 font-display text-xl font-bold transition group-hover:text-white">{s.title}</h3>
+                <p class="mt-3 leading-relaxed text-slate-600 transition group-hover:text-white/75">{s.text}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SHOWCASE: window onto the background video ═══ -->
+    <section data-showcase class="relative flex min-h-[110vh] flex-col justify-center gap-2 overflow-hidden py-24" aria-label={`${tr.showcase.line1} ${tr.showcase.line2} ${tr.showcase.line3}`}>
+      <p data-showcase-line class="whitespace-nowrap text-center font-display text-[clamp(3.5rem,13vw,12rem)] font-extrabold leading-none tracking-tight text-white">{tr.showcase.line1}</p>
+      <p data-showcase-line class="whitespace-nowrap text-center font-display text-[clamp(3.5rem,13vw,12rem)] font-extrabold leading-none tracking-tight text-transparent [-webkit-text-stroke:2px_white]">{tr.showcase.line2}</p>
+      <p data-showcase-line class="text-gradient whitespace-nowrap text-center font-display text-[clamp(3.5rem,13vw,12rem)] font-extrabold leading-none tracking-tight">{tr.showcase.line3}</p>
+    </section>
+
+    <!-- ═══ ABOUT ═══ -->
+    <section id="ueber-uns" class="rounded-t-[2.5rem] bg-white py-24 sm:py-32">
+      <div class="mx-auto grid max-w-7xl gap-16 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+        <div>
+          <p data-reveal class="text-sm font-bold uppercase tracking-[0.2em] text-river">{tr.about.eyebrow}</p>
+          <h2 data-reveal class="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{tr.about.title}</h2>
+          <p data-reveal class="mt-6 text-lg leading-relaxed text-slate-600">{tr.about.text}</p>
+          <ul class="mt-10 grid gap-5 sm:grid-cols-2">
+            {tr.about.points.map((p, i) => (
+              <li data-reveal data-delay={i * 0.08} class="flex gap-3">
+                <span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-river text-white"><Icon name="check" class="h-4 w-4" /></span>
+                <span><strong class="block font-semibold">{p.title}</strong><span class="text-slate-600">{p.text}</span></span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="relative">
+          <div data-parallax="-10" class="relative overflow-hidden rounded-[2rem] bg-ink p-10 text-white shadow-2xl shadow-ink/30 sm:p-12">
+            <div class="blob absolute -right-20 -top-20 h-72 w-72 rounded-full bg-river/40 blur-3xl"></div>
+            <div class="blob absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-glint/20 blur-3xl [animation-delay:-5s]"></div>
+            <div class="relative grid gap-10">
+              {tr.about.facts.map((f) => (
+                <div data-reveal class="border-b border-white/10 pb-8 last:border-0 last:pb-0">
+                  <p class="font-display text-5xl font-extrabold sm:text-6xl"><span class="text-gradient">{f.value}</span></p>
+                  <p class="mt-2 text-white/70">{f.label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PROCESS ═══ -->
+    <section id="ablauf" class="bg-mist py-24 sm:py-32">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <p data-reveal class="text-sm font-bold uppercase tracking-[0.2em] text-river">{tr.process.eyebrow}</p>
+          <h2 data-reveal class="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{tr.process.title}</h2>
+        </div>
+        <div data-process class="relative mt-20">
+          <div class="absolute left-[16.66%] right-[16.66%] top-8 hidden h-0.5 bg-line md:block">
+            <div data-process-line class="h-full origin-left bg-gradient-to-r from-river to-glint"></div>
+          </div>
+          <ol class="grid gap-12 md:grid-cols-3">
+            {tr.process.steps.map((s, i) => (
+              <li data-reveal data-delay={i * 0.15} class="relative text-center">
+                <span class="relative mx-auto grid h-16 w-16 place-items-center rounded-full bg-ink font-display text-xl font-extrabold text-white ring-8 ring-mist">{i + 1}</span>
+                <h3 class="mt-6 font-display text-2xl font-bold">{s.title}</h3>
+                <p class="mx-auto mt-3 max-w-xs leading-relaxed text-slate-600">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CTA ═══ -->
+    <section class="bg-mist px-4 pb-24 sm:px-6 lg:px-8">
+      <div data-reveal class="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-ink via-ink-2 to-sky-900 px-8 py-16 text-center text-white sm:px-16 sm:py-20">
+        <div class="blob absolute -left-10 top-0 h-64 w-64 rounded-full bg-river/40 blur-3xl"></div>
+        <div class="blob absolute -bottom-20 right-0 h-72 w-72 rounded-full bg-glint/25 blur-3xl [animation-delay:-6s]"></div>
+        <div class="relative">
+          <h2 class="font-display text-4xl font-extrabold tracking-tight sm:text-6xl">{tr.cta.title}</h2>
+          <p class="mx-auto mt-5 max-w-xl text-lg text-white/75">{tr.cta.text}</p>
+          <div class="mt-10 flex flex-wrap justify-center gap-4">
+            <a href="#kontakt" class="rounded-full bg-glint px-8 py-4 font-bold text-ink transition hover:-translate-y-0.5 hover:bg-amber-300">{tr.cta.button}</a>
+            <a href={`tel:${site.phoneRaw}`} class="glass inline-flex items-center gap-2 rounded-full px-8 py-4 font-semibold"><Icon name="phone" class="h-5 w-5" />{site.phone}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CONTACT ═══ -->
+    <section id="kontakt" class="bg-white py-24 sm:py-32">
+      <div class="mx-auto grid max-w-7xl gap-16 px-4 sm:px-6 lg:grid-cols-5 lg:px-8">
+        <div class="lg:col-span-2">
+          <p data-reveal class="text-sm font-bold uppercase tracking-[0.2em] text-river">{tr.contact.eyebrow}</p>
+          <h2 data-reveal class="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{tr.contact.title}</h2>
+          <p data-reveal class="mt-5 text-lg leading-relaxed text-slate-600">{tr.contact.text}</p>
+          <ul class="mt-10 space-y-3">
+            {[
+              { icon: 'phone', label: tr.contact.phone, value: site.phone, href: `tel:${site.phoneRaw}` },
+              { icon: 'chat', label: tr.contact.whatsapp, value: site.phone, href: `https://wa.me/${site.whatsapp}` },
+              { icon: 'mail', label: tr.contact.email, value: site.email, href: `mailto:${site.email}` },
+              { icon: 'pin', label: tr.contact.address, value: `${site.street}, ${site.zip} ${site.city}`, href: mapsUrl },
+              { icon: 'clock', label: tr.contact.hours, value: tr.contact.hoursValue },
+            ].map((c) => {
+              const Tag = c.href ? 'a' : 'div';
+              return (
+                <li data-reveal>
+                  <Tag href={c.href} target={c.href?.startsWith('http') ? '_blank' : undefined} rel={c.href?.startsWith('http') ? 'noopener' : undefined}
+                    class="group flex items-center gap-4 rounded-2xl border border-line p-4 transition hover:border-river/40 hover:bg-mist">
+                    <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-river/10 text-river transition group-hover:bg-river group-hover:text-white"><Icon name={c.icon} class="h-6 w-6" /></span>
+                    <span class="min-w-0"><span class="block text-xs font-semibold uppercase tracking-wider text-slate-500">{c.label}</span><span class="block truncate font-semibold">{c.value}</span></span>
+                  </Tag>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        <div class="lg:col-span-3">
+          <ContactForm lang={lang} />
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style is:global>
+  @keyframes scrollhint {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(200%); }
+  }
+</style>
