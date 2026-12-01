@@ -15,6 +15,13 @@
   --color-line: #dbe5ef;
 }
 
+/* The design is light-only (the hero is already dark over the video).
+   Opt out of browser "force dark" modes (Samsung Internet, Chrome Android),
+   which otherwise repaint the yellow buttons brown and the gradient text navy. */
+:root {
+  color-scheme: only light;
+}
+
 html {
   scroll-behavior: auto;
   -webkit-font-smoothing: antialiased;
