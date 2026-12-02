@@ -1,5 +1,6 @@
 ---
 import { site, type Lang } from '../config';
+import Logo from './Logo.astro';
 import { t, switchLangPath } from '../i18n';
 
 interface Props { lang: Lang }
@@ -17,15 +18,8 @@ const path = Astro.url.pathname;
 
 <header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-all duration-500" data-solid="false">
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-    <a href={home} class="group flex items-center gap-2.5" aria-label={site.name}>
-      <svg class="h-9 w-9 shrink-0" viewBox="0 0 64 64" aria-hidden="true">
-        <rect width="64" height="64" rx="14" fill="rgba(255,255,255,0.1)" />
-        <path d="M14 40c6-6 12-6 18 0s12 6 18 0" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" />
-        <path d="M40 12l2.5 6.5L49 21l-6.5 2.5L40 30l-2.5-6.5L31 21l6.5-2.5z" fill="#fbbf24" />
-      </svg>
-      <span class="header-text font-display text-lg font-extrabold tracking-tight text-white">
-        Rheinglanz<span class="font-semibold text-river-soft"> Mainz</span>
-      </span>
+    <a href={home} class="rounded-2xl outline-offset-4" aria-label={site.name}>
+      <Logo />
     </a>
 
     <nav class="hidden items-center gap-8 lg:flex" aria-label="Main">
@@ -76,7 +70,8 @@ const path = Astro.url.pathname;
   }
   #site-header[data-solid='true'] .header-text { color: var(--color-ink); }
   #site-header[data-solid='true'] .header-pill { border-color: var(--color-line); }
-  #site-header[data-solid='true'] rect { fill: var(--color-ink); }
+  #site-header[data-solid='true'] :global(.logo-name) { color: var(--color-ink); }
+  #site-header[data-solid='true'] :global(.logo-city) { color: var(--color-river); }
 </style>
 
 <script>
