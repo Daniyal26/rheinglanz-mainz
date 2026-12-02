@@ -15,11 +15,24 @@
   --color-line: #dbe5ef;
 }
 
-/* The design is light-only (the hero is already dark over the video).
-   Opt out of browser "force dark" modes (Samsung Internet, Chrome Android),
-   which otherwise repaint the yellow buttons brown and the gradient text navy. */
+/* Phone browsers (Samsung Internet, Chrome Android) force-darken any site that
+   does not declare its own dark support, turning the yellow buttons brown and the
+   gradient text navy. We declare "light dark" so they leave our colours alone;
+   every surface sets its own background, so the design looks the same either way. */
 :root {
-  color-scheme: only light;
+  color-scheme: light dark;
+}
+
+/* Native form controls and pickers stay light to match the white form. */
+input, select, textarea, option {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: var(--color-mist);
+    color: var(--color-ink);
+  }
 }
 
 html {
