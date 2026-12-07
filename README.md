@@ -15,7 +15,7 @@ npm run preview   # preview the production build
 
 | What | File |
 |---|---|
-| Phone, email, address, owner name, VAT ID, form key | `src/config.ts` |
+| Phone, email, address (shown only in Impressum/Datenschutz), owner name, VAT ID, form key | `src/config.ts` |
 | Service list (ids, icon, recurring yes/no → shows "Wie oft?" field) | `src/data/services.ts` |
 | Service texts + per-service form hints, FAQ, form errors | `src/i18n/de.ts`, `src/i18n/en.ts` |
 | Quote form behaviour (preselect, validation, sending) | `src/scripts/quote.ts` |

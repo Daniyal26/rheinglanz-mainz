@@ -110,7 +110,6 @@ export default {
     phone: 'Telefon',
     whatsapp: 'WhatsApp',
     email: 'E-Mail',
-    address: 'Adresse',
     hours: 'Erreichbarkeit',
     hoursValue: 'Telefonisch 08:00 – 18:00 Uhr',
     form: {

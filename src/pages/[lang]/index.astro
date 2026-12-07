@@ -11,7 +11,6 @@ export function getStaticPaths() {
 }
 const lang = Astro.params.lang as Lang;
 const tr = t(lang);
-const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.street}, ${site.zip} ${site.city}`)}`;
 ---
 
 <Base lang={lang}>
@@ -239,7 +238,6 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
               { icon: 'phone', label: tr.contact.phone, value: site.phone, href: `tel:${site.phoneRaw}` },
               { icon: 'chat', label: tr.contact.whatsapp, value: site.phone, href: `https://wa.me/${site.whatsapp}` },
               ...(hasEmail ? [{ icon: 'mail', label: tr.contact.email, value: site.email, href: `mailto:${site.email}` }] : []),
-              { icon: 'pin', label: tr.contact.address, value: `${site.street}, ${site.zip} ${site.city}`, href: mapsUrl },
               { icon: 'clock', label: tr.contact.hours, value: tr.contact.hoursValue },
             ].map((c) => {
               const Tag = c.href ? 'a' : 'div';

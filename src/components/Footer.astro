@@ -17,8 +17,7 @@ const year = new Date().getFullYear();
     </div>
     <div class="text-sm leading-7">
       <p class="mb-2 font-semibold text-white">{tr.nav.contact}</p>
-      <p>{site.street}<br />{site.zip} {site.city}</p>
-      <p class="mt-2"><a class="hover:text-river-soft" href={`tel:${site.phoneRaw}`}>{site.phone}</a></p>
+      <p><a class="hover:text-river-soft" href={`tel:${site.phoneRaw}`}>{site.phone}</a></p>
       {hasEmail && <p><a class="hover:text-river-soft" href={`mailto:${site.email}`}>{site.email}</a></p>}
     </div>
     <div class="text-sm leading-7">

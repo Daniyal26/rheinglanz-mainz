@@ -112,7 +112,6 @@ const en: typeof de = {
     phone: 'Phone',
     whatsapp: 'WhatsApp',
     email: 'Email',
-    address: 'Address',
     hours: 'Availability',
     hoursValue: 'By phone 8:00 am – 6:00 pm',
     form: {

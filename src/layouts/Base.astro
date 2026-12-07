@@ -44,13 +44,7 @@ const canonical = new URL(path, Astro.site);
         '@type': 'HouseCleaningService',
         name: site.name,
         telephone: site.phoneRaw,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: site.street,
-          postalCode: site.zip,
-          addressLocality: site.city,
-          addressCountry: 'DE',
-        },
+        address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: 'DE' },
         areaServed: 'Mainz',
         openingHours: 'Mo-Fr 08:00-18:00',
       })}
